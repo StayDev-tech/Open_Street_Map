@@ -1,0 +1,187 @@
+@charset "UTF-8";
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f0f4f8;
+    color: #1a1a2e;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Topbar comme UniMap */
+.topbar {
+    background: #0f6e56;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+}
+
+.topbar .logo {
+    font-size: 20px;
+    font-weight: 700;
+    color: white;
+    text-decoration: none;
+}
+
+.topbar .logo span {
+    color: #9fe1cb;
+}
+
+/* Page centrée */
+.page {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+/* Carte formulaire */
+.container {
+    background: white;
+    border-radius: 16px;
+    padding: 40px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    border: none;
+    margin: 0 auto;
+}
+
+/* Onglets connexion / inscription */
+.tabs {
+    display: flex;
+    margin-bottom: 28px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.tab {
+    flex: 1;
+    padding: 10px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: #aaa;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    text-decoration: none;
+}
+
+.tab.active {
+    color: #0f6e56;
+    border-bottom-color: #0f6e56;
+}
+
+h1, h2, h3 {
+    text-align: center;
+    color: #1a1a2e;
+    margin-bottom: 6px;
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 24px;
+}
+
+/* Groupes de champs */
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 6px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+    transition: border 0.2s;
+    margin: 0;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus {
+    border-color: #0f6e56;
+}
+
+/* Boutons */
+button[type="submit"], .btn-submit {
+    width: 100%;
+    padding: 12px;
+    background: #0f6e56;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 4px;
+}
+
+button[type="submit"]:hover, .btn-submit:hover {
+    background: #085041;
+}
+
+.btn-generate {
+    width: 100%;
+    padding: 8px;
+    background: white;
+    color: #0f6e56;
+    border: 1.5px solid #0f6e56;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 6px;
+    transition: background 0.2s;
+}
+
+.btn-generate:hover {
+    background: #e1f5ee;
+}
+
+/* Messages */
+.error-message {
+    background: #fef2f2;
+    color: #e24b4a;
+    font-size: 12px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+    text-align: center;
+}
+
+.footer-link {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 13px;
+    color: #888;
+}
+
+.footer-link a {
+    color: #0f6e56;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.footer-link a:hover {
+    text-decoration: underline;
+}

@@ -1,1 +1,5 @@
 *.sqlite
+
+# .gitignore
+config/db.properties
+*.env
