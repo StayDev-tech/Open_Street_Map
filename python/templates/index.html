@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>UniMap — Universités d'Afrique Centrale</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
 
   <!-- OpenLayers (carte) -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@9.1.0/ol.css">
@@ -233,6 +234,34 @@
     display: block;
     margin: 0 auto 8px;
     }
+
+    /* NOTIFICATION */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translate(-50%, 20px);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      max-width: calc(100vw - 32px);
+      background: white;
+      color: #1a1a2e;
+      border-left: 4px solid #1d9e75;
+      border-radius: 10px;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.18);
+      font-size: 14px;
+      font-weight: 500;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+      z-index: 1000;
+    }
+    .toast.visible { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+    .toast::before { content: '★'; color: #1d9e75; font-size: 18px; }
+    .toast.error { border-left-color: #e24b4a; }
+    .toast.error::before { content: '!'; color: #e24b4a; font-weight: 700; }
   </style>
   <script src="https://unpkg.com/lucide@latest"></script>
 </head>
@@ -296,6 +325,9 @@
   </div>
 
 </div>
+
+<!-- NOTIFICATION -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 // =====================
@@ -494,6 +526,19 @@ function showDetail(u) {
 }
 
 // =====================
+// NOTIFICATION
+// =====================
+let toastTimer;
+function showToast(message, isError = false) {
+  const toast = document.getElementById('toast');
+  toast.textContent = message;
+  toast.classList.toggle('error', isError);
+  toast.classList.add('visible');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('visible'), 3000);
+}
+
+// =====================
 // FAVORIS
 // =====================
 async function addFavorite(uniId) {
@@ -503,8 +548,9 @@ async function addFavorite(uniId) {
     body: JSON.stringify({ university_id: uniId })
   });
   const data = await res.json();
-  if (data.success) alert(' Ajouté aux favoris !');
-  else alert((data.error || 'Connecte-toi d\'abord'));
+  if (data.success) showToast('Université ajoutée à tes favoris');
+  else if (res.status === 401) showToast('Connecte-toi pour ajouter des favoris', true);
+  else showToast(data.error || 'Une erreur est survenue', true);
 }
 
 async function showFavorites() {
@@ -512,7 +558,7 @@ async function showFavorites() {
     const data = await res.json();
 
     if (data.error) {
-        alert('Connecte-toi pour voir tes favoris');
+        showToast('Connecte-toi pour voir tes favoris', true);
         return;
     }
 

@@ -4,6 +4,7 @@
 <head>
     <title>UniMap — Connexion</title>
     <link rel="stylesheet" type="text/css" href="Style.css">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
 <body>
 
@@ -19,8 +20,17 @@
             <a href="Inscription.jsp" class="tab">Inscription</a>
         </div>
 
-        <h2>Bon retour !</h2>
-        <p class="subtitle">Connecte-toi pour accéder à la carte</p>
+        <% if(request.getParameter("inscrit") != null) { %>
+            <h2>Bienvenue !</h2>
+            <p class="subtitle">Ton compte est créé, connecte-toi pour découvrir la carte</p>
+        <% } else if(request.getParameter("erreur") != null) { %>
+            <%-- Titre neutre : c'est peut-être un nouveau compte --%>
+            <h2>Connexion</h2>
+            <p class="subtitle">Connecte-toi pour accéder à la carte</p>
+        <% } else { %>
+            <h2>Bon retour !</h2>
+            <p class="subtitle">Connecte-toi pour accéder à la carte</p>
+        <% } %>
 
         <% if(request.getParameter("erreur") != null) { %>
             <div class="error-message">Identifiants incorrects, réessaie.</div>

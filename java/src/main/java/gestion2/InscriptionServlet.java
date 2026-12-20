@@ -36,7 +36,7 @@ public class InscriptionServlet extends HttpServlet {
             ps.setString(4, PasswordUtil.hash(password));
 
             if (ps.executeUpdate() > 0) {
-                response.sendRedirect("Login_pg.jsp");
+                response.sendRedirect("Login_pg.jsp?inscrit=1");
             } else {
                 response.getWriter().println("Erreur d'insertion.");
             }

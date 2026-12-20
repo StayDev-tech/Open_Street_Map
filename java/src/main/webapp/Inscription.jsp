@@ -4,6 +4,7 @@
 <head>
     <title>UniMap — Inscription</title>
     <link rel="stylesheet" type="text/css" href="Style.css">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
 <body>
 
