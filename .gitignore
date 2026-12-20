@@ -1,5 +1,17 @@
+# Environnement Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Base SQLite (se reconstruit avec python/build_db.py)
 *.sqlite
 
-# .gitignore
-config/db.properties
+# Secrets
+.env
 *.env
+java/src/main/java/config.properties
+
+# Eclipse
+build/
+.metadata/
