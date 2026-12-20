@@ -233,51 +233,6 @@
     display: block;
     margin: 0 auto 8px;
     }
-
-    /* MODAL AUTH */
-    .modal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.5);
-      z-index: 1000;
-      align-items: center;
-      justify-content: center;
-    }
-    .modal-overlay.open { display: flex; }
-    .modal {
-      background: white;
-      border-radius: 16px;
-      padding: 32px;
-      width: 360px;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
-    }
-    .modal h2 { font-size: 20px; margin-bottom: 4px; }
-    .modal p  { font-size: 13px; color: #888; margin-bottom: 24px; }
-    .form-group { margin-bottom: 14px; }
-    .form-group label { font-size: 12px; font-weight: 600; color: #555; display: block; margin-bottom: 4px; }
-    .form-group input {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1.5px solid #e0e0e0;
-      border-radius: 8px;
-      font-size: 13px;
-      outline: none;
-      transition: border 0.2s;
-    }
-    .form-group input:focus { border-color: #0f6e56; }
-    .modal-error { color: #e24b4a; font-size: 12px; margin-bottom: 10px; display: none; }
-    .modal-footer { text-align: center; margin-top: 12px; font-size: 12px; color: #888; }
-    .modal-footer a { color: #0f6e56; cursor: pointer; font-weight: 600; }
-    .modal-close {
-      float: right;
-      background: none;
-      border: none;
-      font-size: 20px;
-      cursor: pointer;
-      color: #aaa;
-      margin-top: -8px;
-    }
   </style>
   <script src="https://unpkg.com/lucide@latest"></script>
 </head>
@@ -300,15 +255,11 @@
     <input type="text" id="search-input" placeholder="Rechercher une université..."
            oninput="filterUniversities()">
   </div>
-    <div class="auth-buttons" id="auth-buttons">
-    <a href="/login" class="btn btn-outline">Connexion</a>
-    <a href="/login" class="btn btn-white">Inscription</a>
+  <div class="auth-buttons" id="auth-buttons">
+    <a href="{{ java_url }}/Login_pg.jsp" class="btn btn-outline">Connexion</a>
+    <a href="{{ java_url }}/Inscription.jsp" class="btn btn-white">Inscription</a>
   </div>
-  <!-- <div class="auth-buttons" id="auth-buttons">
-    <button class="btn btn-outline" onclick="openModal('login')">Connexion</button>
-    <button class="btn btn-white"   onclick="openModal('register')">Inscription</button>
-  </div> -->
- <div id="user-info" style="display:none; color:white; font-size:13px; gap:10px; align-items:center;">
+  <div id="user-info" style="display:none; color:white; font-size:13px; gap:10px; align-items:center;">
     <span id="user-email"></span>
     <button class="btn btn-outline" onclick="showFavorites()">Mes favoris</button>
     <button class="btn btn-outline" onclick="logout()">Déconnexion</button>
@@ -346,36 +297,12 @@
 
 </div>
 
-<!-- MODAL AUTH -->
-<div class="modal-overlay" id="modal-overlay">
-  <div class="modal">
-    <button class="modal-close" onclick="closeModal()">✕</button>
-    <h2 id="modal-title">Connexion</h2>
-    <p id="modal-subtitle">Accède à tes universités favorites</p>
-    <div class="modal-error" id="modal-error"></div>
-    <div class="form-group">
-      <label>Email</label>
-      <input type="email" id="auth-email" placeholder="ton@email.com">
-    </div>
-    <div class="form-group">
-      <label>Mot de passe</label>
-      <input type="password" id="auth-password" placeholder="••••••••">
-    </div>
-    <button class="btn-action btn-green" onclick="submitAuth()" id="modal-btn">Se connecter</button>
-    <div class="modal-footer">
-      <span id="modal-switch-text">Pas encore de compte ?</span>
-      <a onclick="switchModal()" id="modal-switch-link">S'inscrire</a>
-    </div>
-  </div>
-</div>
-
 <script>
 // =====================
 // VARIABLES GLOBALES
 // =====================
 let allUniversities = [];
 let activeId        = null;
-let modalMode       = 'login';
 let vectorSource, map;
 
 // =====================
@@ -536,7 +463,7 @@ function showDetail(u) {
 
       ${u.description
         ? `<div class="detail-desc">${u.description}</div>`
-        : `<div class="detail-desc" style="color:#aaa;">Description non disponible — lance enrich.py pour récupérer les infos automatiquement.</div>`}
+        : `<div class="detail-desc" style="color:#aaa;">Description non disponible.</div>`}
 
       <div class="section-title">Filières disponibles</div>
       <div class="tags">${fieldsHtml}</div>
@@ -580,68 +507,6 @@ async function addFavorite(uniId) {
   else alert((data.error || 'Connecte-toi d\'abord'));
 }
 
-// =====================
-// AUTH
-// =====================
-function openModal(mode) {
-  modalMode = mode;
-  document.getElementById('modal-overlay').classList.add('open');
-  document.getElementById('modal-error').style.display = 'none';
-  document.getElementById('auth-email').value    = '';
-  document.getElementById('auth-password').value = '';
-  updateModalUI();
-}
-
-function closeModal() {
-  document.getElementById('modal-overlay').classList.remove('open');
-}
-
-function switchModal() {
-  modalMode = modalMode === 'login' ? 'register' : 'login';
-  updateModalUI();
-}
-
-function updateModalUI() {
-  const isLogin = modalMode === 'login';
-  document.getElementById('modal-title').textContent    = isLogin ? 'Connexion' : 'Inscription';
-  document.getElementById('modal-subtitle').textContent = isLogin ? 'Accède à tes favoris' : 'Crée ton compte gratuitement';
-  document.getElementById('modal-btn').textContent      = isLogin ? 'Se connecter' : 'Créer mon compte';
-  document.getElementById('modal-switch-text').textContent = isLogin ? 'Pas encore de compte ?' : 'Déjà un compte ?';
-  document.getElementById('modal-switch-link').textContent = isLogin ? "S'inscrire" : 'Se connecter';
-}
-
-async function submitAuth() {
-  const email    = document.getElementById('auth-email').value.trim();
-  const password = document.getElementById('auth-password').value;
-  const errDiv   = document.getElementById('modal-error');
-
-  if (!email || !password) {
-    errDiv.textContent    = 'Remplis tous les champs';
-    errDiv.style.display  = 'block';
-    return;
-  }
-
-  const url = modalMode === 'login' ? '/api/login' : '/api/register';
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email, password })
-  });
-  const data = await res.json();
-
-  if (data.success) {
-    closeModal();
-    checkAuth();
-  } else {
-    errDiv.textContent   = data.error || 'Une erreur est survenue';
-    errDiv.style.display = 'block';
-  }
-}
-
-// =====================
-// FAVORIs
-// =====================
-
 async function showFavorites() {
     const res  = await fetch('/api/favorites');
     const data = await res.json();
@@ -679,7 +544,7 @@ async function showFavorites() {
 
 async function logout() {
     await fetch('/api/logout');
-    window.location.href = 'http://localhost:8080/ProjetGeolocUni/Logoutservelet';
+    window.location.href = '{{ java_url }}/Logoutservelet';
 }
 
 async function checkAuth() {

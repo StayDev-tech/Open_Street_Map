@@ -1,0 +1,13 @@
+# Copier ce fichier en config.properties (même dossier) et le remplir.
+# config.properties n'est pas envoyé sur GitHub.
+
+# Base MySQL des comptes
+db.url=jdbc:mysql://localhost:3306/geouni_db
+db.user=root
+db.password=
+
+# Adresse du serveur Flask, sans / à la fin
+flask.url=http://localhost:5000
+
+# Doit être identique à UNIMAP_SHARED_SECRET dans le fichier .env côté Python
+shared.secret=remplace-moi-par-une-longue-phrase-secrete
